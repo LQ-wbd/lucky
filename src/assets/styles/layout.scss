@@ -1,0 +1,251 @@
+.layout.MuiPaper-root {
+  border: none;
+  border-radius: 0;
+}
+
+.layout {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--background-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  &__overlay {
+    display: none;
+  }
+
+  &__bar {
+    position: relative;
+    z-index: 4;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 60px;
+
+    flex: 0 0 auto;
+    padding: 0 8px 0 16px;
+    margin: 0;
+    background: transparent;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  &__main {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+
+    background: transparent;
+    overflow: hidden;
+
+    .the-content {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+  }
+}
+
+.bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-right: 4px;
+
+  .bar__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+}
+
+.bar__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+
+  .nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+
+    .MuiListItemButton-root {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 8px 6px;
+      border-radius: 999px;
+      color: #8e8e93;
+      transition: all 0.2s ease;
+
+      .nav-item__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .nav-item__label {
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      &:hover {
+        background: color-mix(in srgb, var(--primary-main) 12%, transparent);
+        color: var(--text-primary);
+      }
+
+      &.Mui-selected,
+      &.Mui-selected:hover {
+        background: color-mix(in srgb, var(--primary-main) 16%, transparent);
+        color: var(--primary-main);
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+.bar__nav.nav-crowded .nav-item__label {
+  display: none;
+}
+
+.bar__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding-left: 6px;
+  border-left: 1px solid var(--border-color);
+
+  .the-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+.traffic-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background: var(--glass-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary-main) 12%, transparent);
+  }
+
+  .traffic__graph {
+    width: 84px;
+    height: 26px;
+  }
+
+  .traffic__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    line-height: 1.1;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      color: var(--text-secondary);
+
+      b {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      svg {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1300px) {
+  .traffic-pill .traffic__graph {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .traffic-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .bar__nav .MuiListItemButton-root {
+    gap: 4px;
+    padding: 6px 4px;
+  }
+
+  .bar__nav .nav-item__icon {
+    font-size: 16px;
+  }
+
+  .bar__nav .nav-item__label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .bar__nav .nav-item__label {
+    display: none;
+  }
+}

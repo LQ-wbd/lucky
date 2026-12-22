@@ -1,0 +1,35 @@
+
+
+pub const ITEM_LOCAL: &str = "# Profile Template for lucky verge
+
+proxies:
+
+proxy-groups:
+
+rules:
+";
+
+
+pub const ITEM_MERGE: &str = "# Merge Template for lucky verge
+# The `Merge` format used to enhance profile
+
+prepend-rules:
+
+prepend-proxies:
+
+prepend-proxy-groups:
+
+append-rules:
+
+append-proxies:
+
+append-proxy-groups:
+";
+
+
+pub const ITEM_SCRIPT: &str = "// Define the `main` function
+
+function main(params) {
+  return params;
+}
+";
