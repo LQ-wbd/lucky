@@ -10,6 +10,16 @@ use std::{
 };
 use tracing_attributes::instrument;
 
+const PATH_SEGMENT_ENCODE_SET: &percent_encoding::AsciiSet = &percent_encoding::NON_ALPHANUMERIC
+    .remove(b'-')
+    .remove(b'_')
+    .remove(b'.')
+    .remove(b'~');
+
+fn encode_path_segment(value: &str) -> String {
+    percent_encoding::utf8_percent_encode(value, PATH_SEGMENT_ENCODE_SET).to_string()
+}
+
 
 fn client() -> Result<reqwest::Client> {
     Ok(reqwest::ClientBuilder::new()
@@ -145,7 +155,7 @@ pub async fn get_proxies() -> Result<ProxiesRes> {
 #[instrument]
 pub async fn update_proxy(group: &str, name: &str) -> Result<()> {
     let (url, headers) = lucky_client_info()?;
-    let group = percent_encoding::utf8_percent_encode(group, percent_encoding::NON_ALPHANUMERIC);
+    let group = encode_path_segment(group);
     let url = format!("{url}/proxies/{group}");
 
     let mut data = HashMap::new();
@@ -231,7 +241,7 @@ pub async fn get_providers_proxies() -> Result<ProvidersProxiesRes> {
 #[instrument]
 pub async fn update_providers_proxies_group(name: &str) -> Result<()> {
     let (url, headers) = lucky_client_info()?;
-    let name = percent_encoding::utf8_percent_encode(name, percent_encoding::NON_ALPHANUMERIC);
+    let name = encode_path_segment(name);
     let url = format!("{url}/providers/proxies/{name}");
 
     let client = client()?;
@@ -255,9 +265,9 @@ pub struct DelayRes {
 #[instrument]
 pub async fn get_proxy_delay(name: String, test_url: Option<String>) -> Result<DelayRes> {
     let (url, headers) = lucky_client_info()?;
-    let name = percent_encoding::utf8_percent_encode(&name, percent_encoding::NON_ALPHANUMERIC);
+    let name = encode_path_segment(&name);
     let url = format!("{url}/proxies/{name}/delay");
-    let default_url = "http://www.gstatic.com/generate_204";
+    let default_url = "https://www.gstatic.com/generate_204";
     let test_url = test_url
         .map(|s| if s.is_empty() { default_url.into() } else { s })
         .unwrap_or(default_url.into());
@@ -368,3 +378,4 @@ fn test_parse_check_output() {
 
     assert_eq!(res1, res3);
 }
+
